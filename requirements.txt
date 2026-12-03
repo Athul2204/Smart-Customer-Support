@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+cryptography
+passlib[bcrypt]
+pydantic[email]
+python-multipart
+
+# AI / RAG
+langchain
+langchain-community
+langchain-text-splitters
+chromadb
+sentence-transformers

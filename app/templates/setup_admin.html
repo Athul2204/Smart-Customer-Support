@@ -1,0 +1,68 @@
+<!-- app/templates/setup_admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Time Setup — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/login.css">
+  <style>
+    .setup-notice {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #92400e;
+    }
+    .setup-notice strong { display: block; margin-bottom: 4px; }
+    .role-badge {
+      display: inline-block;
+      background: #7c3aed;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-logo">🖥 SmartDesk</div>
+    <h2 class="login-title">First-Time Setup <span class="role-badge">ADMIN</span></h2>
+
+    <div class="setup-notice">
+      <strong>⚠️ No admin account exists yet.</strong>
+      Create your administrator account below. This page will be unavailable once an admin exists.
+    </div>
+
+    {% if error %}
+    <span class="error">{{ error }}</span>
+    {% endif %}
+
+    <form action="/setup/admin" method="post" class="login-form">
+      <label for="name">Full Name</label>
+      <input type="text" name="name" id="name" placeholder="Admin Name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" name="email" id="email" placeholder="admin@example.com" required>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" placeholder="Min 8 characters" required minlength="8">
+
+      <button type="submit" class="btn-primary">Create Admin Account →</button>
+    </form>
+
+    <div class="login-footer">
+      <p>Already have an account? <a href="/login" class="btn-ghost">Sign In</a></p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!-- app/templates/dashboard_admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/admin_dashboard.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>🖥 SmartDesk</h2>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar admin">{{ user.name[:2].upper() }}</div>
+      <div>
+        <div class="sidebar-name">{{ user.name }}</div>
+        <div class="sidebar-role">Administrator</div>
+      </div>
+    </div>
+    <ul>
+      <li class="nav-section">Overview</li>
+      <li><a href="#stats" onclick="showSection('stats',this)">📊 Dashboard</a></li>
+      <li class="nav-section">Management</li>
+      <li><a href="#agents" onclick="showSection('agents',this)">🎧 Manage Agents</a></li>
+      <li><a href="#users" onclick="showSection('users',this)">👥 Manage Users</a></li>
+      <li><a href="/tickets">🎫 All Tickets</a></li>
+      <li class="nav-section">System</li>
+      <li><a href="/home">🔍 Knowledge Base</a></li>
+      <li><a href="/logout" class="logout-link">← Sign Out</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- STATS SECTION -->
+    <div id="section-stats" class="section active">
+      <div class="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome back, {{ user.name }}</p>
+      </div>
+      <div class="stats-container">
+        <div class="stat-card">
+          <h3>Total Customers</h3>
+          <p class="stat-blue">{{ customers | length }}</p>
+        </div>
+        <div class="stat-card">
+          <h3>Total Agents</h3>
+          <p class="stat-purple">{{ agents | length }}</p>
+        </div>
+        <div class="stat-card">
+          <h3>Open Tickets</h3>
+          <p class="stat-amber">{{ open_count }}</p>
+        </div>
+        <div class="stat-card">
+          <h3>Resolved</h3>
+          <p class="stat-green">{{ closed_count }}</p>
+        </div>
+      </div>
+
+      <!-- Recent tickets -->
+      <div class="table-card">
+        <div class="table-header"><h3>Recent Tickets</h3></div>
+        <table>
+          <thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for t in tickets[:8] %}
+            <tr>
+              <td class="mono">#{{ t.id }}</td>
+              <td>{{ t.title }}</td>
+              <td><span class="badge badge-{{ t.status }}">{{ t.status.replace('_',' ') }}</span></td>
+              <td><a href="/tickets/{{ t.id }}" class="btn-table">View →</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty">No tickets yet</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- AGENTS SECTION -->
+    <div id="section-agents" class="section">
+      <div class="dashboard-header">
+        <h1>Manage Agents</h1>
+        <p>Add, activate, or remove support agents</p>
+      </div>
+
+      <div class="form-card">
+        <h3>Add New Agent</h3>
+        <form action="/admin/add-agent" method="post" class="inline-form">
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Email Address" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit" class="btn-add">+ Add Agent</button>
+        </form>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header"><h3>All Agents</h3></div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for a in agents %}
+            <tr>
+              <td>{{ a.name }}</td>
+              <td class="mono-sm">{{ a.email }}</td>
+              <td>
+                {% if a.is_active %}
+                <span class="badge badge-open">Active</span>
+                {% else %}
+                <span class="badge badge-closed-red">Inactive</span>
+                {% endif %}
+              </td>
+              <td>
+                <form action="/admin/toggle-user/{{ a.id }}" method="post" style="display:inline">
+                  <button type="submit" class="btn-table">{{ 'Deactivate' if a.is_active else 'Activate' }}</button>
+                </form>
+                <form action="/admin/delete-user/{{ a.id }}" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete agent {{ a.name }}?')">
+                  <button type="submit" class="btn-danger-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty">No agents yet</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USERS SECTION -->
+    <div id="section-users" class="section">
+      <div class="dashboard-header">
+        <h1>Manage Users</h1>
+        <p>View and manage customer accounts</p>
+      </div>
+      <div class="table-card">
+        <div class="table-header"><h3>All Customers</h3></div>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for c in customers %}
+            <tr>
+              <td>{{ c.name }}</td>
+              <td class="mono-sm">{{ c.email }}</td>
+              <td>
+                {% if c.is_active %}
+                <span class="badge badge-open">Active</span>
+                {% else %}
+                <span class="badge badge-closed-red">Inactive</span>
+                {% endif %}
+              </td>
+              <td>
+                <form action="/admin/toggle-user/{{ c.id }}" method="post" style="display:inline">
+                  <button type="submit" class="btn-table">{{ 'Deactivate' if c.is_active else 'Activate' }}</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty">No customers yet</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /dashboard-wrapper -->
+
+<script>
+function showSection(name, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  if (el) el.classList.add('active');
+  return false;
+}
+</script>
+</body>
+</html>
+

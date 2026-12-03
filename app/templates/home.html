@@ -1,0 +1,132 @@
+<!-- app/templates/home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDesk — Laptop Support</title>
+  <link rel="stylesheet" href="/static/css/home.css">
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────── -->
+<nav class="topnav">
+  <div class="topnav-logo">🖥 SmartDesk</div>
+  <div class="topnav-links">
+    <a href="/login" class="btn-nav">Sign In</a>
+    <a href="/register" class="btn-nav btn-nav-primary">Register</a>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">⚡ Agentic AI · RAG · Knowledge Base</div>
+  <h1>Laptop Support,<br><span>Instantly Resolved</span></h1>
+  <p>Search our knowledge base using FAQ lookup or AI-powered RAG search. Can't find a fix? Raise a ticket and our agents will reply directly.</p>
+</section>
+
+<!-- ── SEARCH PORTAL ─────────────────────────── -->
+<section class="portal">
+
+  <!-- TAB SWITCHER -->
+  <div class="tab-bar">
+    <button class="tab active" data-tab="faq" onclick="switchTab('faq', this)">
+      <span class="tab-icon">📋</span>
+      <div>
+        <div class="tab-title">FAQ Search</div>
+        <div class="tab-sub">Instant keyword lookup</div>
+      </div>
+    </button>
+    <button class="tab" data-tab="rag" onclick="switchTab('rag', this)">
+      <span class="tab-icon">🤖</span>
+      <div>
+        <div class="tab-title">AI / RAG Search</div>
+        <div class="tab-sub">Semantic vector search</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- ── FAQ PANEL ─────────────────────────── -->
+  <div id="panel-faq" class="panel active">
+    <div class="panel-desc">
+      <strong>FAQ Search</strong> — Type a keyword to instantly find answers from our curated frequently-asked-questions database.
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="faq-input" class="search-input"
+             placeholder="e.g. battery, wifi, slow, screen flicker..."
+             oninput="faqSearch(this.value)"
+             onkeydown="if(event.key==='Enter') faqSearch(this.value)">
+      <button class="search-btn" onclick="faqSearch(document.getElementById('faq-input').value)">Search</button>
+    </div>
+
+    <div class="category-row">
+      <button class="cat active" onclick="faqCat('',this)">All</button>
+      <button class="cat" onclick="faqCat('power',this)">🔋 Power</button>
+      <button class="cat" onclick="faqCat('display',this)">🖥 Display</button>
+      <button class="cat" onclick="faqCat('performance',this)">⚡ Performance</button>
+      <button class="cat" onclick="faqCat('network',this)">🌐 Network</button>
+      <button class="cat" onclick="faqCat('keyboard',this)">⌨ Keyboard</button>
+      <button class="cat" onclick="faqCat('audio',this)">🔊 Audio</button>
+      <button class="cat" onclick="faqCat('storage',this)">💾 Storage</button>
+    </div>
+
+    <div id="faq-results" class="results-area">
+      <div class="loading-msg">Loading FAQs…</div>
+    </div>
+  </div>
+
+  <!-- ── RAG PANEL ─────────────────────────── -->
+  <div id="panel-rag" class="panel">
+    <div class="panel-desc">
+      <strong>AI / RAG Search</strong> — Describe your problem in plain language. Our AI embeds your query and finds the most semantically similar solutions from the vector knowledge base.
+    </div>
+
+    <div class="ai-status">
+      <span class="ai-dot"></span> AI Agent Online — Powered by LangChain + Chroma Vector DB
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="rag-input" class="search-input"
+             placeholder="e.g. My laptop shuts down randomly when I open heavy apps..."
+             onkeydown="if(event.key==='Enter') ragSearch()">
+      <button class="search-btn" onclick="ragSearch()">Ask AI</button>
+    </div>
+
+    <div id="rag-result" class="rag-result-area" style="display:none"></div>
+
+    <div class="rag-tips">
+      <div class="tip">💡 Tip: Describe the issue fully — when it happens, error messages, what you've already tried.</div>
+    </div>
+  </div>
+
+  <!-- ── ESCALATE BANNER ────────────────────── -->
+  <div class="escalate-bar">
+    <span>Still not resolved?</span>
+    <a href="/login" class="btn-escalate">📨 Raise a Support Ticket</a>
+    <span class="escalate-note">Agents will reply to your ticket directly</span>
+  </div>
+
+</section>
+
+<!-- ── SOLUTION MODAL ──────────────────────── -->
+<div id="sol-overlay" class="sol-overlay" onclick="closeSol(event)">
+  <div class="sol-modal">
+    <div class="sol-header">
+      <div>
+        <div class="sol-tag" id="sol-cat"></div>
+        <h2 id="sol-question"></h2>
+      </div>
+      <button class="sol-close" onclick="closeSolBtn()">✕</button>
+    </div>
+    <div class="sol-answer" id="sol-answer"></div>
+    <div class="sol-footer">
+      <button class="btn-solved" onclick="closeSolBtn()">✓ This solved my issue</button>
+      <a href="/login" class="btn-ticket">📨 Still not fixed — Raise Ticket</a>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/home.js"></script>
+</body>
+</html>

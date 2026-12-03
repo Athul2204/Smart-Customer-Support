@@ -1,0 +1,46 @@
+<!-- app/templates/login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body>
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-logo">🖥 SmartDesk</div>
+    <h2 class="login-title">Welcome Back</h2>
+    <p style="color:#6b7280;font-size:14px;margin-bottom:20px">Sign in to manage your support tickets</p>
+
+    {% if error %}
+    <span class="error">{{ error }}</span>
+    {% endif %}
+    {% if request.query_params.get('registered') %}
+    <span class="success">✅ Account created! You can now sign in.</span>
+    {% endif %}
+    {% if request.query_params.get('setup') %}
+    <span class="success">✅ Admin account created! Sign in below.</span>
+    {% endif %}
+
+    <form action="/login" method="post" class="login-form">
+      <label for="email">Email Address</label>
+      <input type="email" name="email" id="email" placeholder="you@example.com" required>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" placeholder="••••••••" required>
+
+      <button type="submit" class="btn-primary">Sign In →</button>
+    </form>
+
+    <div class="login-footer">
+      <p>Don't have an account? <a href="/register" class="btn-ghost">Register as Customer</a></p>
+      <p style="margin-top:8px"><a href="/home" class="btn-ghost">← Back to Knowledge Base</a></p>
+      <p style="margin-top:8px;font-size:12px;color:#9ca3af">First time? <a href="/setup/admin" class="btn-ghost" style="font-size:12px">Create admin account</a></p>
+    </div>
+  </div>
+</div>
+<script src="/static/js/script.js"></script>
+</body>
+</html>

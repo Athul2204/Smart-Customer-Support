@@ -1,0 +1,158 @@
+/* app\static\css\login.css */
+
+/* --------------------------------------
+   SMART SERVICE DESK LOGIN PAGE
+--------------------------------------- */
+
+/* WRAPPER */
+.login-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f6d365, #fda085);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* LOGIN CARD */
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+}
+
+/* TITLE */
+.login-title {
+  color: #28a745;
+  margin: 15px 0 25px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* FORM */
+.login-form {
+  text-align: left;
+}
+
+.login-form label {
+  display: block;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+  width: 92%;
+  padding: 10px 12px;
+  border-radius: 20px;
+  border: 1px solid lightgray;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 5px rgba(40,167,69,0.5);
+}
+
+/* ERROR MESSAGE */
+.error {
+  color: red;
+  font-size: 13px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* REMEMBER ME */
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.remember-me label {
+  font-size: 14px;
+  color: #444;
+}
+
+/* BUTTON */
+.btn-primary {
+  width: 100%;
+  background-color: #28a745;
+  color: white;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 5px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #218838;
+  transform: scale(1.03);
+}
+
+/* FOOTER */
+.login-footer {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.btn-ghost {
+  color: #28a745;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.btn-ghost:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 22px;
+  }
+  .login-title {
+    font-size: 22px;
+  }
+}
+
+/* SUCCESS MESSAGE */
+.success {
+  display: block;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* LOGO */
+.login-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #28a745;
+  margin-bottom: 16px;
+  display: block;
+  text-align: center;
+}

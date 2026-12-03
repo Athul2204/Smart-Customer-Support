@@ -1,0 +1,96 @@
+<!-- app/templates/tickets_list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tickets — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/tickets.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR (role-aware) -->
+  <div class="sidebar">
+    <h2>🖥 SmartDesk</h2>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar {{ user.role }}">{{ user.name[:2].upper() }}</div>
+      <div>
+        <div class="sidebar-name">{{ user.name }}</div>
+        <div class="sidebar-role">{{ user.role.capitalize() }}</div>
+      </div>
+    </div>
+    <ul>
+      {% if user.role == 'admin' %}
+      <li><a href="/dashboard/admin">📊 Dashboard</a></li>
+      <li><a href="/tickets" class="active">🎫 All Tickets</a></li>
+      <li><a href="/home">🔍 Knowledge Base</a></li>
+      {% elif user.role == 'agent' %}
+      <li><a href="/dashboard/agent">📊 Dashboard</a></li>
+      <li><a href="/tickets" class="active">🎫 My Tickets</a></li>
+      <li><a href="/home">🔍 Knowledge Base</a></li>
+      {% else %}
+      <li><a href="/dashboard/customer">📊 Dashboard</a></li>
+      <li><a href="/home">🔍 Find a Solution</a></li>
+      <li><a href="/tickets/create">✏️ Raise a Ticket</a></li>
+      <li><a href="/tickets" class="active">🎫 My Tickets</a></li>
+      {% endif %}
+      <li><a href="/logout" class="logout-link">← Sign Out</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="dashboard-header">
+      <h1>
+        {% if user.role == 'admin' %}All Tickets
+        {% elif user.role == 'agent' %}My Assigned Tickets
+        {% else %}My Tickets{% endif %}
+      </h1>
+      <p>{{ tickets | length }} ticket{{ 's' if tickets | length != 1 else '' }} found</p>
+    </div>
+
+    {% if user.role == 'customer' %}
+    <div style="margin-bottom:20px">
+      <a href="/tickets/create" class="btn-primary-link">+ Raise New Ticket</a>
+    </div>
+    {% endif %}
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Issue</th>
+            {% if user.role != 'customer' %}<th>Customer</th>{% endif %}
+            <th>Category</th>
+            <th>Status</th>
+            <th>Agent</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in tickets %}
+          <tr>
+            <td class="mono">#{{ item.ticket.id }}</td>
+            <td>{{ item.ticket.title }}</td>
+            {% if user.role != 'customer' %}
+            <td>{{ item.customer.name if item.customer else '—' }}</td>
+            {% endif %}
+            <td><span class="tag-cat">{{ item.ticket.category or 'other' }}</span></td>
+            <td><span class="badge badge-{{ item.ticket.status }}">{{ item.ticket.status.replace('_',' ') }}</span></td>
+            <td>{{ item.agent.name if item.agent else '—' }}</td>
+            <td class="date-cell">{{ item.ticket.created_at.strftime('%d %b %Y') if item.ticket.created_at else '—' }}</td>
+            <td><a href="/tickets/{{ item.ticket.id }}" class="btn-table">View →</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="8" class="empty">No tickets found</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

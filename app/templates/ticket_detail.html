@@ -1,0 +1,165 @@
+<!-- app/templates/ticket_detail.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket #{{ ticket.id }} — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/tickets.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>🖥 SmartDesk</h2>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar {{ user.role }}">{{ user.name[:2].upper() }}</div>
+      <div>
+        <div class="sidebar-name">{{ user.name }}</div>
+        <div class="sidebar-role">{{ user.role.capitalize() }}</div>
+      </div>
+    </div>
+    <ul>
+      {% if user.role == 'admin' %}
+      <li><a href="/dashboard/admin">📊 Dashboard</a></li>
+      <li><a href="/tickets">🎫 All Tickets</a></li>
+      {% elif user.role == 'agent' %}
+      <li><a href="/dashboard/agent">📊 Dashboard</a></li>
+      <li><a href="/tickets">🎫 My Tickets</a></li>
+      {% else %}
+      <li><a href="/dashboard/customer">📊 Dashboard</a></li>
+      <li><a href="/home">🔍 Find a Solution</a></li>
+      <li><a href="/tickets/create">✏️ Raise a Ticket</a></li>
+      <li><a href="/tickets">🎫 My Tickets</a></li>
+      {% endif %}
+      <li><a href="/logout" class="logout-link">← Sign Out</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="/tickets">← Back to Tickets</a>
+    </div>
+
+    <!-- Ticket Header -->
+    <div class="ticket-detail-card">
+      <div class="ticket-detail-header">
+        <div class="ticket-meta-row">
+          <span class="ticket-id-label">Ticket #{{ ticket.id }}</span>
+          <span class="tag-cat">{{ ticket.category or 'other' }}</span>
+          <span class="tag-cat">via {{ ticket.source or 'manual' }}</span>
+          <span class="badge badge-{{ ticket.status }}">{{ ticket.status.replace('_',' ') }}</span>
+        </div>
+        <h1 class="ticket-title">{{ ticket.title }}</h1>
+        <div class="ticket-parties">
+          <span>👤 Customer: <strong>{{ customer.name if customer else '—' }}</strong></span>
+          <span>🎧 Agent: <strong>{{ agent.name if agent else 'Unassigned' }}</strong></span>
+          <span>📅 {{ ticket.created_at.strftime('%d %b %Y, %H:%M') if ticket.created_at else '—' }}</span>
+        </div>
+      </div>
+
+      <!-- Original description -->
+      <div class="ticket-description">
+        <div class="desc-label">Issue Description</div>
+        <p>{{ ticket.description }}</p>
+      </div>
+    </div>
+
+    <!-- Admin: Assign Agent -->
+    {% if user.role == 'admin' %}
+    <div class="admin-controls">
+      <form action="/tickets/{{ ticket.id }}/assign" method="post" class="assign-form">
+        <label>Assign Agent:</label>
+        <select name="agent_id">
+          <option value="">— Unassigned —</option>
+          {% for a in agents %}
+          <option value="{{ a.id }}" {{ 'selected' if ticket.agent_id == a.id else '' }}>{{ a.name }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn-assign">Assign →</button>
+      </form>
+      {% if ticket.status != 'closed' %}
+      <form action="/tickets/{{ ticket.id }}/close" method="post" style="display:inline">
+        <button type="submit" class="btn-close-ticket"
+                onclick="return confirm('Mark this ticket as closed?')">✓ Close Ticket</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Agent: Close button -->
+    {% if user.role == 'agent' and ticket.status != 'closed' %}
+    <div class="agent-controls">
+      <form action="/tickets/{{ ticket.id }}/close" method="post" style="display:inline">
+        <button type="submit" class="btn-close-ticket"
+                onclick="return confirm('Mark this ticket as resolved?')">✓ Mark as Resolved</button>
+      </form>
+    </div>
+    {% endif %}
+
+    <!-- Reply Thread -->
+    <div class="reply-section">
+      <div class="reply-section-label">
+        💬 Conversation Thread
+        <span class="reply-count">{{ replies | length }} message{{ 's' if replies | length != 1 else '' }}</span>
+      </div>
+
+      <div class="reply-thread">
+        {% for item in replies %}
+        <div class="reply reply-{{ item.reply.sender_role }}">
+          <div class="reply-avatar {{ item.reply.sender_role }}">
+            {{ item.sender.name[:2].upper() if item.sender else '??' }}
+          </div>
+          <div class="reply-body">
+            <div class="reply-meta">
+              <strong>{{ item.sender.name if item.sender else 'Unknown' }}</strong>
+              <span class="reply-role-tag {{ item.reply.sender_role }}">{{ item.reply.sender_role }}</span>
+              <span class="reply-time">{{ item.reply.created_at.strftime('%d %b %Y, %H:%M') if item.reply.created_at else '' }}</span>
+            </div>
+            <div class="reply-message">{{ item.reply.message }}</div>
+          </div>
+        </div>
+        {% else %}
+        <div class="empty-thread">
+          No messages yet.
+          {% if user.role == 'customer' %}
+          Add additional information below, or wait for an agent to reply.
+          {% else %}
+          Reply below to start helping the customer.
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Reply Form -->
+      {% if ticket.status != 'closed' %}
+      <div class="reply-form-box">
+        <div class="reply-form-label">
+          {% if user.role == 'customer' %}Add Information / Reply{% else %}Reply to Customer{% endif %}
+        </div>
+        <form action="/tickets/{{ ticket.id }}/reply" method="post" class="reply-form">
+          <textarea name="message" rows="4"
+                    placeholder="{% if user.role == 'agent' or user.role == 'admin' %}Write your solution or update for the customer...{% else %}Add more details or ask a follow-up question...{% endif %}"
+                    required></textarea>
+          <div class="reply-form-actions">
+            <button type="submit" class="btn-reply">
+              {% if user.role == 'customer' %}Send Message{% else %}Send Reply to Customer{% endif %}
+            </button>
+          </div>
+        </form>
+      </div>
+      {% else %}
+      <div class="ticket-closed-notice">
+        ✅ This ticket is closed. <a href="/tickets/create">Raise a new ticket</a> if you need further help.
+      </div>
+      {% endif %}
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /dashboard-wrapper -->
+</body>
+</html>

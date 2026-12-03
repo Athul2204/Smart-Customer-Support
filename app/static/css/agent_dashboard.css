@@ -1,0 +1,103 @@
+/* app/static/css/agent_dashboard.css */
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+
+body { background: #f3f4f6; color: #1f2933; min-height: 100vh; }
+
+.dashboard-wrapper { display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ────────────────────────── */
+.sidebar {
+  width: 240px; background: #1e3a8a; color: #fff;
+  display: flex; flex-direction: column; flex-shrink: 0;
+}
+.sidebar h2 {
+  font-size: 17px; padding: 20px 20px 16px; color: #93c5fd;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.sidebar-avatar.agent { background: rgba(147,197,253,0.25); color: #93c5fd; }
+.sidebar-name { font-size: 13px; font-weight: 600; color: #e0e7ff; }
+.sidebar-role { font-size: 11px; color: #6d8bcc; text-transform: uppercase; letter-spacing: .4px; }
+
+.sidebar ul { list-style: none; padding: 10px 0; flex: 1; }
+.nav-section {
+  font-size: 10px; color: #4e6fa3; text-transform: uppercase;
+  letter-spacing: .7px; padding: 10px 18px 4px; font-weight: 600;
+}
+.sidebar ul li a {
+  display: block; padding: 9px 18px; font-size: 13px;
+  color: #93c5fd; text-decoration: none;
+  border-left: 2px solid transparent; transition: all 0.18s;
+}
+.sidebar ul li a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.sidebar ul li a.active { color: #fff; border-left-color: #60a5fa; background: rgba(96,165,250,0.12); }
+.logout-link { color: #fca5a5 !important; }
+
+/* ── MAIN ───────────────────────────── */
+.main-content { flex: 1; padding: 28px; }
+
+.dashboard-header {
+  background: #fff; padding: 20px 24px; border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07); margin-bottom: 24px;
+}
+.dashboard-header h1 { font-size: 22px; font-weight: 700; color: #1e3a8a; }
+.dashboard-header p  { font-size: 14px; color: #6b7280; margin-top: 4px; }
+
+.stats-container {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px; margin-bottom: 24px;
+}
+.stat-card {
+  background: #fff; padding: 20px; border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+}
+.stat-card h3 { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
+.stat-card p  { font-size: 30px; font-weight: 800; color: #1e3a8a; }
+
+.table-card {
+  background: #fff; border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07); overflow: hidden;
+}
+.table-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid #f1f5f9;
+}
+.table-header h3 { font-size: 15px; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 10px 16px; text-align: left; font-size: 11px;
+  text-transform: uppercase; letter-spacing: .5px;
+  color: #6b7280; background: #f9fafb;
+  border-bottom: 1px solid #f1f5f9; font-weight: 600;
+}
+td { padding: 13px 16px; font-size: 13px; border-bottom: 1px solid #f9fafb; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f0f6ff; }
+.mono { font-family: monospace; font-size: 12px; color: #9ca3af; }
+.empty { text-align: center; color: #9ca3af; padding: 28px !important; font-size: 14px; }
+.btn-table {
+  padding: 6px 14px; background: #eff6ff; color: #2563eb;
+  border: 1px solid #bfdbfe; border-radius: 6px;
+  font-size: 12px; font-weight: 600; text-decoration: none;
+  cursor: pointer; font-family: inherit;
+}
+.btn-table:hover { background: #dbeafe; }
+.badge { display: inline-flex; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.badge-open        { background: #dbeafe; color: #1d4ed8; }
+.badge-in_progress { background: #fef3c7; color: #b45309; }
+.badge-closed      { background: #dcfce7; color: #16a34a; }
+
+@media (max-width: 768px) {
+  .dashboard-wrapper { flex-direction: column; }
+  .sidebar { width: 100%; }
+}
+

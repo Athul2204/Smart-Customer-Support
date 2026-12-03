@@ -1,0 +1,99 @@
+<!-- app/templates/dashboard_customer.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/customer_dashboard.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+
+  <div class="sidebar">
+    <h2>🖥 SmartDesk</h2>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar customer">{{ user.name[:2].upper() }}</div>
+      <div>
+        <div class="sidebar-name">{{ user.name }}</div>
+        <div class="sidebar-role">Customer</div>
+      </div>
+    </div>
+    <ul>
+      <li class="nav-section">Overview</li>
+      <li><a href="/dashboard/customer">📊 My Dashboard</a></li>
+      <li class="nav-section">Support</li>
+      <li><a href="/home">🔍 Find a Solution</a></li>
+      <li><a href="/tickets/create">✏️ Raise a Ticket</a></li>
+      <li><a href="/tickets">🎫 My Tickets</a></li>
+      <li><a href="/logout" class="logout-link">← Sign Out</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="dashboard-header">
+      <h1>My Support Portal</h1>
+      <p>Welcome, {{ user.name }} — track and manage your support requests</p>
+    </div>
+
+    <div class="stats-container">
+      <div class="stat-card">
+        <h3>Total Tickets</h3>
+        <p>{{ my_tickets | length }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Open / In Progress</h3>
+        <p>{{ open_count }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Resolved</h3>
+        <p>{{ closed_count }}</p>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="quick-actions">
+      <a href="/home" class="action-card">
+        <span class="action-icon">🔍</span>
+        <div class="action-text">
+          <strong>Search Knowledge Base</strong>
+          <span>FAQ &amp; AI-powered solutions</span>
+        </div>
+      </a>
+      <a href="/tickets/create" class="action-card action-card-primary">
+        <span class="action-icon">✏️</span>
+        <div class="action-text">
+          <strong>Raise a Ticket</strong>
+          <span>Get help from an agent</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Recent tickets -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3>My Recent Tickets</h3>
+        <a href="/tickets" class="btn-table">View All →</a>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Issue</th><th>Status</th><th>Agent</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for item in my_tickets[:6] %}
+          <tr>
+            <td class="mono">#{{ item.ticket.id }}</td>
+            <td>{{ item.ticket.title }}</td>
+            <td><span class="badge badge-{{ item.ticket.status }}">{{ item.ticket.status.replace('_',' ') }}</span></td>
+            <td>{{ item.agent.name if item.agent else '—' }}</td>
+            <td><a href="/tickets/{{ item.ticket.id }}" class="btn-table">View →</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="empty">No tickets yet — <a href="/tickets/create">raise your first one</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+

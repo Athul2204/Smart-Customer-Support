@@ -1,0 +1,90 @@
+<!-- app/templates/ticket_create.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raise a Ticket — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/tickets.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+
+  <div class="sidebar">
+    <h2>🖥 SmartDesk</h2>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar customer">{{ user.name[:2].upper() }}</div>
+      <div>
+        <div class="sidebar-name">{{ user.name }}</div>
+        <div class="sidebar-role">Customer</div>
+      </div>
+    </div>
+    <ul>
+      <li><a href="/dashboard/customer">📊 Dashboard</a></li>
+      <li><a href="/home">🔍 Find a Solution</a></li>
+      <li><a href="/tickets/create" class="active">✏️ Raise a Ticket</a></li>
+      <li><a href="/tickets">🎫 My Tickets</a></li>
+      <li><a href="/logout" class="logout-link">← Sign Out</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="dashboard-header">
+      <h1>Raise a Support Ticket</h1>
+      <p>Describe your issue and an agent will reply to you directly</p>
+    </div>
+
+    <div class="form-card-wide">
+      <div class="form-tip">
+        💡 <strong>Tip:</strong> Before raising a ticket, try our
+        <a href="/home">Knowledge Base</a> — many issues are solved instantly with FAQ or AI search.
+      </div>
+
+      <form action="/tickets/create" method="post" class="ticket-form">
+
+        <div class="form-group">
+          <label for="title">Issue Title <span class="required">*</span></label>
+          <input type="text" name="title" id="title"
+                 placeholder="e.g. Laptop screen is flickering when on battery" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category <span class="required">*</span></label>
+            <select name="category" id="category">
+              <option value="power">🔋 Power &amp; Battery</option>
+              <option value="display">🖥 Display / Screen</option>
+              <option value="performance">⚡ Performance / Speed</option>
+              <option value="network">🌐 Network / WiFi</option>
+              <option value="keyboard">⌨ Keyboard / Input</option>
+              <option value="audio">🔊 Audio / Sound</option>
+              <option value="storage">💾 Storage / Drive</option>
+              <option value="other">🔧 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="source">How did you find us?</label>
+            <select name="source" id="source">
+              <option value="faq">FAQ Search</option>
+              <option value="rag">AI / RAG Search</option>
+              <option value="manual" selected>Directly</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Describe the Issue <span class="required">*</span></label>
+          <textarea name="description" id="description" rows="6"
+                    placeholder="Please describe the issue in detail:&#10;- When did it start?&#10;- Any error messages?&#10;- What have you already tried?&#10;- Laptop model / OS version" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Submit Ticket →</button>
+          <a href="/home" class="btn-back">← Back to Knowledge Base</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

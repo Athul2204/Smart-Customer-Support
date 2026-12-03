@@ -1,0 +1,80 @@
+<!-- app/templates/dashboard_agent.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Dashboard — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/agent_dashboard.css">
+</head>
+<body>
+<div class="dashboard-wrapper">
+
+  <div class="sidebar">
+    <h2>🖥 SmartDesk</h2>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar agent">{{ user.name[:2].upper() }}</div>
+      <div>
+        <div class="sidebar-name">{{ user.name }}</div>
+        <div class="sidebar-role">Support Agent</div>
+      </div>
+    </div>
+    <ul>
+      <li class="nav-section">Overview</li>
+      <li><a href="/dashboard/agent">📊 Dashboard</a></li>
+      <li class="nav-section">Tickets</li>
+      <li><a href="/tickets">🎫 My Assigned Tickets</a></li>
+      <li><a href="/home">🔍 Knowledge Base</a></li>
+      <li><a href="/logout" class="logout-link">← Sign Out</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="dashboard-header">
+      <h1>Agent Dashboard</h1>
+      <p>Welcome, {{ user.name }} — manage and resolve customer issues</p>
+    </div>
+
+    <div class="stats-container">
+      <div class="stat-card">
+        <h3>Assigned Tickets</h3>
+        <p>{{ assigned_count }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Open Queue</h3>
+        <p>{{ open_queue_count }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Resolved</h3>
+        <p>{{ closed_count }}</p>
+      </div>
+    </div>
+
+    <!-- My Tickets Table -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3>My Assigned Tickets</h3>
+        <a href="/tickets" class="btn-table">View All →</a>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Issue</th><th>Customer</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for item in my_tickets %}
+          <tr>
+            <td class="mono">#{{ item.ticket.id }}</td>
+            <td>{{ item.ticket.title }}</td>
+            <td>{{ item.customer.name if item.customer else '—' }}</td>
+            <td><span class="badge badge-{{ item.ticket.status }}">{{ item.ticket.status.replace('_',' ') }}</span></td>
+            <td><a href="/tickets/{{ item.ticket.id }}" class="btn-table">Reply →</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="empty">No tickets assigned yet</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+

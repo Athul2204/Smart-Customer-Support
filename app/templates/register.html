@@ -1,0 +1,41 @@
+<!-- app/templates/register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — SmartDesk</title>
+  <link rel="stylesheet" href="/static/css/register.css">
+</head>
+<body>
+  <div class="register-wrapper">
+    <div class="register-card">
+      <div class="register-logo">🖥 SmartDesk</div>
+      <h2 class="register-title">Create Account</h2>
+      <p style="color:#6b7280;font-size:14px;margin-bottom:20px">Register to raise and track support tickets</p>
+
+      {% if error %}
+      <span class="error">{{ error }} <a href="/login">Sign in instead</a></span>
+      {% endif %}
+
+      <form action="/register" method="post" class="register-form">
+        <label for="name">Full Name</label>
+        <input type="text" name="name" id="name" placeholder="Your Name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" name="email" id="email" placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" placeholder="Min 6 characters" required minlength="6">
+
+        <button type="submit" class="btn-primary">Create Account →</button>
+      </form>
+
+      <div class="register-footer">
+        Already have an account? <a href="/login" class="btn-ghost">Sign in</a>
+        &nbsp;|&nbsp; <a href="/home" class="btn-ghost">← Knowledge Base</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

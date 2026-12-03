@@ -1,0 +1,149 @@
+/* app\static\css\register.css */
+
+/* --------------------------------------
+   SMART SERVICE DESK REGISTER PAGE
+--------------------------------------- */
+
+/* WRAPPER */
+.register-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #a6c0fe, #f68084);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* REGISTER CARD */
+.register-card {
+  width: 100%;
+  max-width: 380px;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.register-card:hover {
+  transform: translateY(-5px);
+}
+
+/* TITLE */
+.register-title {
+  color: #007bff;
+  margin: 15px 0 25px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* FORM */
+.register-form {
+  text-align: left;
+}
+
+.register-form label {
+  display: block;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"] {
+  width: 92%;
+  padding: 10px 12px;
+  border-radius: 20px;
+  border: 1px solid lightgray;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.register-form input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+/* ERROR MESSAGE */
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 10px;
+  display: block;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.success {
+  color: #166534;
+  font-size: 13px;
+  margin-bottom: 10px;
+  display: block;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+/* BUTTON */
+.btn-primary {
+  width: 100%;
+  background-color: #007bff;
+  color: white;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 5px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  transform: scale(1.03);
+}
+
+/* FOOTER */
+.register-footer {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.btn-ghost {
+  color: #007bff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.btn-ghost:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .register-card {
+    padding: 22px;
+  }
+  .register-title {
+    font-size: 22px;
+  }
+}
+
+/* LOGO */
+.register-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 16px;
+  display: block;
+  text-align: center;
+}
